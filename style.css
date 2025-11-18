@@ -1,0 +1,853 @@
+/* Globale Variablen (Farbschema) */
+:root {
+    --color-primary: #1E3A8A; /* Dunkelblau für Akzente und Haupt-CTAs */
+    --color-primary-dark: #1E40AF;
+    --color-accent: #D97706; /* Orange/Gold für Wellness-Akzente */
+    --color-accent-light: #FDBA74;
+    --color-text-dark: #1F2937;
+    --color-text-light: #4B5563;
+    --color-background-white: #f7fcff; /* Sanftes Meeresblau */
+    --color-background-light: #E0F2F7; /* Ein etwas dunklerer Blauton für helle Sektionen */
+    --font-family: 'Inter', sans-serif;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 6rem;
+    --border-radius-md: 0.5rem;
+}
+
+/* Basiseinstellungen & Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    /* Hintergrundfarbe des gesamten Bodys nutzt jetzt das helle Blau */
+    background-color: var(--color-background-white); 
+    scroll-behavior: smooth;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Hilfsklassen */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Abschnitte */
+.section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-light {
+    background-color: var(--color-background-light);
+}
+
+.section-white {
+    /* Behält den meeresblauen Farbton */
+    background-color: var(--color-background-white);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-dark);
+}
+
+.section-subtitle {
+    font-size: 1.15rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Buttons (Allgemein) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    white-space: nowrap;
+}
+
+.btn-large {
+    padding: 0.75rem 1.75rem;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-background-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-background-white);
+}
+
+.btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-background-white);
+}
+
+.btn-accent:hover {
+    background-color: #C26300; /* Etwas dunklerer Akzent */
+    color: var(--color-background-white);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-accent);
+    color: var(--color-background-white);
+}
+
+.btn-full-width {
+    width: 100%;
+}
+
+/* Header & Navigation */
+#main-header {
+    background-color: var(--color-background-white);
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.header-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.header-logo span {
+    color: var(--color-primary);
+}
+
+#desktop-nav {
+    display: none; /* Standardmäßig ausblenden, nur für Desktops zeigen */
+}
+
+#desktop-nav a {
+    color: var(--color-text-light);
+    font-weight: 500;
+    margin-left: var(--spacing-md);
+    padding: 0.5rem 0;
+}
+
+#desktop-nav a:hover {
+    color: var(--color-primary);
+}
+
+.header-btn {
+    margin-left: var(--spacing-md);
+    display: none; /* Standardmäßig ausblenden, nur für Desktops zeigen */
+}
+
+.mobile-menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    display: block; /* Standardmäßig auf Mobilgeräten zeigen */
+}
+
+.mobile-menu-btn svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--color-text-dark);
+}
+
+/* Mobiles Dropdown-Menü */
+.mobile-menu-dropdown {
+    background-color: var(--color-background-white);
+    position: absolute;
+    width: 100%;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: var(--spacing-md);
+}
+
+.mobile-nav-links a {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.mobile-nav-links a:last-of-type {
+    border-bottom: none;
+}
+
+.mobile-btn-link {
+    margin-top: var(--spacing-md);
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: var(--color-background-white);
+    padding: var(--spacing-xl) 0;
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.hero-content {
+    text-align: center;
+}
+
+.hero-pre-title {
+    display: inline-block;
+    color: var(--color-accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-sm);
+}
+
+.hero-heading {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-heading span {
+    color: var(--color-primary);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    justify-content: center;
+}
+
+.hero-image-container {
+    position: relative;
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* SLIDESHOW STYLES */
+
+.slideshow-container {
+    position: relative;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-radius: 1rem;
+    overflow: hidden;
+    height: 350px; /* Höhe für mobile Ansicht */
+}
+
+/* Die einzelnen Slides */
+.mySlides {
+    display: none; /* Standardmäßig alle Slides ausblenden */
+    width: 100%;
+    height: 100%;
+}
+
+/* Die Bilder sollen den Container füllen */
+.slideshow-container .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Position des Badges über der Diashow */
+.hero-badge {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    z-index: 5; 
+}
+
+/* Dots Container */
+.slideshow-dots-container {
+    text-align: center;
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+/* Style der Punkte (Dots) */
+.dot {
+    cursor: pointer;
+    height: 12px;
+    width: 12px;
+    margin: 0 4px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+    border: 1px solid var(--color-primary); 
+}
+
+.active-dot, .dot:hover {
+    background-color: var(--color-accent);
+}
+
+/* Fading Animation (für weiche Übergänge) */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: .4}
+    to {opacity: 1}
+}
+/* ENDE SLIDESHOW STYLES */
+
+
+/* Leistungen Section */
+.service-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.service-card {
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-primary {
+    /* Nutzt den neuen, hellblauen Hintergrund */
+    background-color: var(--color-background-white);
+    border: 1px solid #E5E7EB;
+}
+
+.card-accent {
+    background-color: var(--color-accent-light);
+    color: var(--color-text-dark);
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto var(--spacing-sm);
+    stroke-width: 1.5;
+}
+
+.icon-primary {
+    stroke: var(--color-primary);
+}
+
+.icon-accent {
+    stroke: var(--color-accent);
+}
+
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.card-text {
+    color: var(--color-text-light);
+}
+
+.section-cta-area {
+    margin-top: var(--spacing-lg);
+}
+
+.btn-cta {
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+/* Über Uns Section */
+.about-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.about-image-container {
+    position: relative;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.about-image {
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.about-content {
+    padding: 0;
+}
+
+.about-text {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+}
+
+.about-features {
+    margin-bottom: var(--spacing-lg);
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.feature-icon {
+    width: 24px;
+    height: 24px;
+    stroke: var(--color-primary);
+    margin-right: var(--spacing-sm);
+}
+
+.about-cta {
+    display: block;
+    width: fit-content;
+}
+
+/* Praxis Galerie Section */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.gallery-item {
+    aspect-ratio: 1/1; /* Quadratische Bilder */
+    overflow: hidden;
+    border-radius: var(--border-radius-md);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.praxis-info-box {
+    background-color: var(--color-background-white);
+    padding: var(--spacing-lg);
+    border-radius: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.info-box-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.info-box-text {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Kontakt Section */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+.contact-form-container, .contact-info-area {
+    /* Nutzt den neuen, hellblauen Hintergrund */
+    background-color: var(--color-background-white);
+    padding: var(--spacing-lg);
+    border-radius: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.contact-form .form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-dark);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #D1D5DB;
+    border-radius: var(--border-radius-md);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+.form-message {
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    font-weight: 500;
+    text-align: center;
+}
+
+.form-message.success {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+
+.form-message.error {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.info-card {
+    padding: 0;
+    margin-bottom: var(--spacing-lg);
+}
+
+.info-card-title.with-icon {
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.info-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 0.5rem;
+}
+
+.icon-accent {
+    stroke: var(--color-accent);
+}
+
+.address-text {
+    margin-bottom: var(--spacing-md);
+    line-height: 1.8;
+}
+
+.route-link {
+    font-weight: 600;
+}
+
+/* ANGEPASSTES CSS FÜR ÜBERSICHTLICHE ÖFFNUNGSZEITEN */
+.opening-hours li {
+    display: grid;
+    grid-template-columns: 30% 70%; /* Tag links, Zeiten rechts */
+    padding: 0.75rem 0; /* Mehr Platz für zwei Zeilen */
+    border-bottom: 1px dashed #E5E7EB;
+    font-size: 0.95rem;
+}
+
+.opening-hours li:last-child {
+    border-bottom: none;
+}
+
+/* Der Tag-Name soll oben links stehen und über zwei Reihen gehen */
+.opening-hours .day {
+    grid-row: 1 / span 2;
+    align-self: flex-start;
+    padding-top: 0.2rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    width: auto;
+}
+
+/* Die erste Zeit soll in der ersten Zeile rechts stehen */
+.opening-hours .time:not(.time-second-line) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    width: auto;
+    color: var(--color-text-light);
+}
+
+/* Die zweite Zeit soll in der zweiten Zeile rechts stehen */
+.opening-hours .time-second-line {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+    width: auto;
+    color: var(--color-text-light);
+}
+
+/* Für Tage, die geschlossen sind (nur eine Zeile) */
+.opening-hours .status-closed {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    color: #B91C1C;
+    font-weight: 500;
+    text-align: right;
+    width: auto;
+}
+/* ENDE ANGEPASSTES CSS */
+
+/* Footer */
+.footer {
+    background-color: var(--color-text-dark);
+    color: #D1D5DB;
+    padding: var(--spacing-xl) 0 1rem 0;
+}
+
+.footer-inner {
+    border-bottom: 1px solid #4B5563;
+    padding-bottom: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.footer-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-background-white);
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-slogan {
+    font-size: 0.9rem;
+    color: #9CA3AF;
+}
+
+.footer-nav ul, .footer-legal ul {
+    font-size: 0.95rem;
+}
+
+.footer-nav a, .footer-legal a {
+    color: #D1D5DB;
+    display: inline-block;
+    margin-bottom: 0.4rem;
+}
+
+.footer-nav a:hover, .footer-legal a:hover {
+    color: var(--color-primary-dark);
+}
+
+.contact-item {
+    margin-bottom: 0.4rem;
+}
+
+.footer-contact a {
+    color: var(--color-accent-light);
+    font-weight: 500;
+}
+
+.footer-copy {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6B7280;
+}
+
+/* Media Queries (Responsiveness) */
+@media (min-width: 768px) {
+    /* Header */
+    .mobile-menu-btn {
+        display: none;
+    }
+
+    #desktop-nav, .header-btn {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Hero Section */
+    .hero-inner {
+        flex-direction: row;
+        text-align: left;
+        padding-top: var(--spacing-xl);
+        padding-bottom: var(--spacing-xl);
+    }
+    
+    .hero-content {
+        flex: 1;
+        text-align: left;
+    }
+
+    .hero-heading {
+        font-size: 3.5rem;
+    }
+
+    .hero-actions {
+        flex-direction: row;
+        gap: var(--spacing-md);
+    }
+    
+    .hero-image-container {
+        flex: 1;
+        height: 400px; /* Erhöhte Höhe für Desktop */
+    }
+
+    /* Leistungen */
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+    }
+    
+    /* Über Uns */
+    .about-inner {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+    }
+
+    .about-image-container {
+        flex: 1;
+        max-width: 50%;
+    }
+
+    .about-content {
+        flex: 1;
+        padding-left: var(--spacing-lg);
+    }
+
+    /* Galerie */
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    /* Kontakt */
+    .contact-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+    
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    /* Hero Section */
+    .hero-heading {
+        font-size: 4rem;
+    }
+    
+    /* Leistungen */
+    .service-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    /* Über Uns */
+    .about-image-container {
+        max-width: 40%;
+    }
+
+    .about-content {
+        padding-left: 5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Anpassung für sehr kleine Bildschirme */
+    .opening-hours li {
+        grid-template-columns: 35% 65%;
+    }
+}
